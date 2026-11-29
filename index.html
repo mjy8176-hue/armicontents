@@ -1,0 +1,3461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Armicontents — 2026 회사소개서 | Art &amp; Media Contents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Gowun+Batang:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    /* ============================================================
+       MOTION PORTFOLIO SPACING CHART — DESIGN.MD TOKENS (100%)
+       ============================================================ */
+    :root {
+      --accent: #a8336f;
+      --accent-deep: #8c2a5c;
+      --accent-soft: rgba(168, 51, 111, 0.1);
+      --accent-line: rgba(168, 51, 111, 0.35);
+
+      --canvas-top: #faf9fc;
+      --canvas: #f5f3f9;
+      --canvas-end: #eeebf6;
+
+      --ink: #1c1915;
+      --body: #4b4741;
+      --muted: #6f6a72;
+
+      --paper: #fdfcff;
+      --white: #ffffff;
+      --lilac: #e4ddf3;
+      --clip-study: #f4e4ec;
+
+      --rule: rgba(28, 25, 21, 0.12);
+      --grid: rgba(118, 100, 160, 0.09);
+      --screen: #121016;
+      --live: #2c8a4f;
+
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 18px;
+      --r-full: 999px;
+
+      --shadow-paper: 0 22px 48px -20px rgba(108, 86, 152, 0.18), 0 4px 12px -4px rgba(28, 25, 21, 0.05);
+      --shadow-soft: 0 12px 28px -14px rgba(108, 86, 152, 0.14), 0 2px 6px -2px rgba(28, 25, 21, 0.04);
+
+      --font-serif: "Bodoni Moda", "Gowun Batang", Georgia, serif;
+      --font-sans: "Manrope", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --slide-w: 1280px;
+      --slide-h: 720px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #e9e4f3;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ============================================================
+       STAGE & 16:9 VIEWPORT SCALER
+       ============================================================ */
+    #app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #efecf7 0%, #e4dff0 100%);
+      overflow: hidden;
+    }
+
+    #deck-viewport {
+      position: relative;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      transform-origin: center center;
+      box-shadow: 0 34px 90px -24px rgba(72, 54, 112, 0.28), 0 0 0 1px var(--rule);
+      background: linear-gradient(180deg, var(--canvas-top) 0%, var(--canvas) 52%, var(--canvas-end) 100%);
+      overflow: hidden;
+    }
+
+    /* Top 2px Raspberry Playhead Progress */
+    #progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: transparent;
+      z-index: 40;
+    }
+    #progress-fill {
+      height: 100%;
+      width: 8.33%;
+      background: var(--accent);
+      transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ============================================================
+       SLIDE SHELL (ANIMATOR'S DESK EDITORIAL CANVAS)
+       ============================================================ */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      background: linear-gradient(180deg, var(--canvas-top) 0%, var(--canvas) 55%, var(--canvas-end) 100%);
+      display: grid;
+      grid-template-rows: 54px 1fr 36px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(20px);
+      transition: opacity 280ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 280ms;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0);
+      transition: opacity 280ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+
+    .slide.prev {
+      transform: translateX(-20px);
+    }
+
+    /* Sticky Editorial Header (canvas-top @ 82% + 14px blur + hairline under) */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 44px;
+      background: rgba(250, 249, 252, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .keyframe-diamond {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .scene-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .scene-nav-link {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 2px;
+      transition: color 160ms ease;
+    }
+    .scene-nav-link .sn {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    .scene-nav-link:hover,
+    .scene-nav-link.here {
+      color: var(--ink);
+    }
+    .scene-nav-link.here .sn {
+      color: var(--accent);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pdf-link {
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--accent-line);
+      cursor: pointer;
+      transition: color 150ms ease, text-decoration-color 150ms ease;
+    }
+    .pdf-link:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+    .meta-counter {
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    .meta-counter strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Slide Body */
+    .slide-body {
+      position: relative;
+      padding: 22px 44px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Slide Footer */
+    .slide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 44px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .foot-brand {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .foot-back {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 150ms ease;
+    }
+    .foot-back:hover {
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       DESIGN.MD SIGNATURE COMPONENTS
+       ============================================================ */
+    /* Scene Label: small raspberry tab with white number + scene name in ink (NO spaced uppercase) */
+    .scene-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 20px;
+      color: var(--ink);
+    }
+    .scene-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Head: scene label on top, one-line serif heading on left, short copy on right aligned to baseline */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .section-head-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .serif-heading {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .head-note {
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--body);
+      max-width: 430px;
+      text-align: right;
+    }
+
+    /* Editorial Paper Panel (18px corners + soft lavender shadow, NO graph paper) */
+    .paper-panel {
+      background: var(--paper);
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(28, 25, 21, 0.08);
+      box-shadow: var(--shadow-paper);
+      padding: 20px 22px;
+    }
+
+    /* Chips (pill, white with thin ink border; selected fills ink with white text) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: var(--r-full);
+      background: var(--white);
+      border: 1px solid var(--rule);
+      color: var(--body);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      transition: all 160ms ease;
+    }
+    .chip.clickable {
+      cursor: pointer;
+    }
+    .chip.clickable:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .chip.selected {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--white);
+    }
+    .chip.lilac {
+      background: var(--lilac);
+      border-color: rgba(118, 100, 160, 0.2);
+      color: var(--ink);
+    }
+    .chip.study {
+      background: var(--clip-study);
+      border-color: var(--accent-line);
+      color: var(--accent-deep);
+    }
+
+    /* Primary Button: ink fill, white text, pill, turns raspberry on hover, arrow slides right */
+    .btn-ink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: var(--r-full);
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+    .btn-ink .arrow {
+      display: inline-block;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-ink:hover {
+      background: var(--accent);
+    }
+    .btn-ink:hover .arrow {
+      transform: translateX(5px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--r-full);
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Live Availability Badge (ONLY place where --live green is used) */
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: var(--r-full);
+      background: var(--white);
+      border: 1px solid var(--rule);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      box-shadow: 0 0 0 3px rgba(44, 138, 79, 0.16);
+    }
+
+    /* Spec key-value rows */
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .spec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .spec-key {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .spec-val {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .spec-val.accent {
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       SLIDE 01 : COVER — LIGHT TABLE + ONION SKINS + SPACING CHART
+       ============================================================ */
+    .cover-top-strip {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .display-name {
+      font-family: var(--font-serif);
+      font-size: 74px;
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .product-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .cover-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    /* LIGHT TABLE — ONLY element with 24px lavender graph paper */
+    .light-table-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+    .light-table {
+      flex: 1;
+      position: relative;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(28, 25, 21, 0.08);
+      box-shadow: var(--shadow-paper);
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .lt-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      z-index: 3;
+    }
+
+    /* 7 Onion-Skin Frames Stage */
+    .onion-stage {
+      position: relative;
+      flex: 1;
+      min-height: 220px;
+      margin: 6px 0;
+    }
+    .onion-frame {
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      width: 340px;
+      border-radius: 14px;
+      transition: left 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+    }
+    .onion-frame.ghost {
+      border: 1px solid var(--accent-line);
+      background: rgba(168, 51, 111, 0.055);
+      pointer-events: none;
+    }
+    .onion-frame.keyframe {
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 20px 44px -18px rgba(108, 86, 152, 0.26);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 10;
+    }
+    .kf-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .kf-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .kf-disciplines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--body);
+      line-height: 1.45;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+    .kf-disciplines span strong {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-right: 6px;
+      font-size: 11px;
+    }
+
+    /* Spacing Chart & Easing Switcher */
+    .spacing-chart-box {
+      position: relative;
+      z-index: 4;
+      padding-top: 10px;
+    }
+    .spacing-track {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+    .spacing-line {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      height: 1px;
+      background: var(--ink);
+      opacity: 0.35;
+    }
+    .spacing-tick {
+      position: absolute;
+      top: 50%;
+      width: 1px;
+      height: 11px;
+      background: var(--ink);
+      transform: translate(-50%, -50%);
+      transition: left 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .spacing-tick.key {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .easing-bar {
+      background: var(--paper);
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(28, 25, 21, 0.08);
+      box-shadow: var(--shadow-soft);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .easing-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .easing-caption {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Right Cover Panel */
+    .cover-aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* ============================================================
+       SLIDE 02 : INDEX
+       ============================================================ */
+    .index-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      min-height: 0;
+    }
+    .index-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .index-list {
+      display: flex;
+      flex-direction: column;
+      margin-top: 10px;
+    }
+    .index-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 22px;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--rule);
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: background 150ms ease, border-left-color 150ms ease;
+    }
+    .index-row:last-child {
+      border-bottom: none;
+    }
+    .index-row:hover {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+    }
+    .idx-num {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+    .idx-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+    .idx-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       SLIDE 03 : ABOUT — COUNT STATEMENT + QUOTE + INFO
+       ============================================================ */
+    /* Only count/statement sentence sits between two hairlines */
+    .statement-band {
+      padding: 10px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .statement-serif {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.36;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .statement-serif .hl {
+      color: var(--accent);
+    }
+
+    .about-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 18px;
+      min-height: 0;
+    }
+    .about-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 0;
+    }
+    .mv-row {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      min-height: 0;
+    }
+    .quote-card {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 0.72;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      font-weight: 400;
+      line-height: 1.36;
+      color: var(--ink);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .kpi-card {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .kpi-num {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-num span {
+      color: var(--accent);
+    }
+    .about-info-panel {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+    .about-info-panel .spec-list {
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .about-info-panel .spec-row {
+      font-size: 12.2px;
+      padding-bottom: 6px;
+    }
+
+    /* ============================================================
+       SLIDE 04 : SERVICE SCOPE (GLOSSARY 3x2)
+       ============================================================ */
+    .service-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 16px;
+      min-height: 0;
+    }
+    .glossary-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px;
+    }
+    .gl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .gl-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .gl-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+    .gl-rule {
+      height: 1px;
+      background: var(--rule);
+      margin: 10px 0;
+    }
+    .gl-ko {
+      font-size: 12.5px;
+      color: var(--body);
+      margin-bottom: 10px;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-wrap .chip {
+      height: 24px;
+      padding: 0 9px;
+      font-size: 11px;
+    }
+    .glossary-card.dark-screen {
+      background: var(--screen);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    .glossary-card.dark-screen .gl-title {
+      color: var(--white);
+    }
+    .glossary-card.dark-screen .gl-rule {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .glossary-card.dark-screen .gl-ko {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* ============================================================
+       SLIDE 05 : INDUSTRY SCOPE (6-AXIS)
+       ============================================================ */
+    .industry-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      min-height: 0;
+    }
+    .ind-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .ind-card {
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .ind-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--lilac);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ind-card:nth-child(even) .ind-badge {
+      background: var(--clip-study);
+      color: var(--accent-deep);
+    }
+    .ind-name {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .ind-desc {
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--body);
+    }
+
+    /* ============================================================
+       SLIDE 06 : EXECUTION PROCESS (4-STAGE SPACING MATRIX)
+       ============================================================ */
+    .process-panel {
+      flex: 1;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .proc-head {
+      display: grid;
+      grid-template-columns: 185px 215px 1fr 1fr 220px;
+      background: var(--canvas-top);
+      border-bottom: 1px solid var(--rule);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .proc-head > div {
+      padding: 10px 14px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .proc-head > div:last-child { border-right: none; }
+    .proc-step-num {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proc-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 185px 215px 1fr 1fr 220px;
+      min-height: 0;
+    }
+    .proc-col-tracks {
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      border-right: 1px solid var(--rule);
+    }
+    .proc-track {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+    .proc-track:last-child { border-bottom: none; }
+    .proc-track-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .proc-track-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .proc-track-pill {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .proc-track:nth-child(odd) .proc-track-pill {
+      background: var(--ink);
+    }
+
+    .proc-plan {
+      padding: 14px 16px;
+      border-right: 1px solid var(--rule);
+      background: rgba(228, 221, 243, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .proc-plan ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--body);
+      line-height: 1.4;
+    }
+    .proc-plan li::before {
+      content: "◆ ";
+      color: var(--accent);
+      font-size: 8px;
+      vertical-align: 1px;
+    }
+
+    .proc-col-6 {
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      border-right: 1px solid var(--rule);
+    }
+    .proc-cell {
+      padding: 7px 14px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 11.6px;
+      line-height: 1.44;
+      color: var(--body);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .proc-cell:last-child { border-bottom: none; }
+
+    .proc-report {
+      display: grid;
+      grid-template-rows: 1.15fr 3.7fr 1.15fr;
+    }
+    .proc-rep-cell {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 11.4px;
+      line-height: 1.45;
+      color: var(--body);
+      background: rgba(244, 228, 236, 0.32);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+    .proc-rep-cell:last-child { border-bottom: none; }
+    .proc-rep-cell strong {
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    /* ============================================================
+       SLIDE 07 : CREATIVE R&D
+       ============================================================ */
+    .rd-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr 315px;
+      gap: 18px;
+      min-height: 0;
+    }
+    .rd-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .rd-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .rd-copy {
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--body);
+    }
+    .rd-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .rd-pillar {
+      padding: 9px 11px;
+      border-radius: var(--r-md);
+      background: var(--canvas);
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .rd-pillar span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--accent);
+      margin-bottom: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       SLIDE 08 : WORKS 01 — INTERACTIVE TIMELINE + FESTIVAL/SPORTS
+       ============================================================ */
+    .timeline-card {
+      padding: 14px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tl-ruler {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      position: relative;
+    }
+    .tl-now {
+      padding: 2px 8px;
+      border-radius: var(--r-full);
+      background: var(--ink);
+      color: var(--white);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .tl-track {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    .tl-track-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tl-clips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tl-clip {
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .tl-clip.work {
+      background: var(--lilac);
+      color: var(--ink);
+    }
+    .tl-clip.study {
+      background: var(--clip-study);
+      color: var(--accent-deep);
+    }
+    .tl-clip:hover {
+      border-color: var(--accent);
+    }
+    .tl-clip.selected {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    .works-cols {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      min-height: 0;
+    }
+    .work-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 20px;
+    }
+    .work-item {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--rule);
+      border-left: 3px solid transparent;
+      transition: background 150ms ease, border-left-color 150ms ease;
+    }
+    .work-item:last-child { border-bottom: none; }
+    .work-item.hl-row {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+    }
+    .w-yr {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .w-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .w-role {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       SLIDE 09 : WORKS 02 — PROMOTION & GOVERNMENT R&D
+       ============================================================ */
+    .promo-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      min-height: 0;
+    }
+    .promo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .promo-item {
+      padding: 13px 16px;
+      border-radius: var(--r-md);
+      background: var(--canvas);
+      border: 1px solid rgba(28, 25, 21, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .promo-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .promo-name {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       SLIDE 10 : WORKS 03 — DARK VIEWER + FILMSTRIP (MEDIA & 3D CG)
+       ============================================================ */
+    .media-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      min-height: 0;
+    }
+    /* 16:9 Dark Viewer with dashed title-safe guide, record dot, counter & filmstrip */
+    .viewer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dark-viewer {
+      flex: 1;
+      background: var(--screen);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      color: var(--white);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-paper);
+    }
+    .title-safe {
+      position: absolute;
+      inset: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .viewer-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--white);
+    }
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .viewer-center {
+      position: relative;
+      z-index: 2;
+      padding: 12px 14px;
+    }
+    .viewer-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .viewer-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .viewer-foot {
+      position: relative;
+      z-index: 2;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.56);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 4-frame filmstrip below viewer */
+    .filmstrip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .film-thumb {
+      padding: 9px 8px;
+      border-radius: var(--r-md);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      text-align: left;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .film-thumb .ft-n {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .film-thumb .ft-l {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .film-thumb.active {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+    .film-thumb.active .ft-n { color: var(--clip-study); }
+    .film-thumb.active .ft-l { color: var(--white); }
+
+    .media-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+    }
+    .media-card {
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .media-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 18px 40px -18px rgba(168, 51, 111, 0.25);
+    }
+    .media-card h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--ink);
+      margin: 5px 0 8px;
+    }
+    .media-ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 10px;
+    }
+    .media-ul li {
+      font-size: 11.4px;
+      color: var(--body);
+      line-height: 1.38;
+      padding-left: 10px;
+      position: relative;
+    }
+    .media-ul li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .media-ul li.new-item {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .media-ul li.new-item::before {
+      content: "◆";
+      font-size: 7px;
+      top: 2px;
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       SLIDE 11 : CLIENTS & PARTNERS (CREDITS WALL)
+       ============================================================ */
+    .clients-panel {
+      flex: 1;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .client-row {
+      display: grid;
+      grid-template-columns: 175px repeat(5, 1fr);
+      gap: 10px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .client-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .client-cat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .client-cat strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .client-cat span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .client-tile {
+      padding: 12px 10px;
+      border-radius: var(--r-md);
+      background: var(--canvas);
+      border: 1px solid rgba(28, 25, 21, 0.06);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .client-tile:hover {
+      background: var(--white);
+      border-color: var(--accent-line);
+    }
+    .client-tile strong {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .client-tile span {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       SLIDE 12 : CONTACT & CLOSING (BRIEF PANEL + STORYBOARD)
+       ============================================================ */
+    .contact-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 410px;
+      gap: 24px;
+      min-height: 0;
+    }
+    .contact-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+    .closing-headline {
+      font-family: var(--font-serif);
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-top: 12px;
+    }
+    .closing-ko {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--body);
+      margin-top: 16px;
+      max-width: 560px;
+    }
+    .storyboard-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .sb-panel {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sb-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .sb-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .sb-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .brief-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 26px;
+    }
+
+    /* ============================================================
+       SLIM BOTTOM HUD (FITS CLEANLY IN 36px FOOTER WITHOUT OVERLAP)
+       ============================================================ */
+    #hud {
+      position: fixed;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: var(--r-full);
+      background: rgba(253, 252, 255, 0.92);
+      border: 1px solid var(--rule);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(12px);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      transition: opacity 220ms ease;
+    }
+    #hud.dimmed {
+      opacity: 0.42;
+    }
+    #hud:hover {
+      opacity: 1;
+    }
+    .hud-btn {
+      height: 22px;
+      padding: 0 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: transparent;
+      color: var(--body);
+      border: 1px solid transparent;
+      border-radius: var(--r-full);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .hud-btn:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+    .hud-btn.primary {
+      background: var(--ink);
+      color: var(--white);
+    }
+    .hud-btn.primary:hover {
+      background: var(--accent);
+    }
+    .hud-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--rule);
+      margin: 0 2px;
+    }
+    .hud-counter {
+      padding: 0 6px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      min-width: 48px;
+      text-align: center;
+    }
+    .hud-counter span {
+      color: var(--accent);
+    }
+
+    /* Overview Modal */
+    #overview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(245, 243, 249, 0.96);
+      backdrop-filter: blur(14px);
+      display: none;
+      flex-direction: column;
+      padding: 30px 44px;
+      overflow-y: auto;
+    }
+    #overview-modal.open {
+      display: flex;
+    }
+    .ov-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 22px;
+    }
+    .ov-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .ov-card {
+      background: var(--paper);
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(28, 25, 21, 0.08);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 118px;
+      transition: border-color 150ms ease, transform 150ms ease;
+    }
+    .ov-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .ov-card.current {
+      border-color: var(--accent);
+      box-shadow: 0 18px 36px -18px rgba(168, 51, 111, 0.3);
+    }
+    .ov-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+    .ov-cat {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 22px;
+      right: 26px;
+      z-index: 100;
+      padding: 10px 18px;
+      border-radius: var(--r-full);
+      background: var(--ink);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-paper);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 200ms ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       PRINT / 16:9 PDF EXPORT
+       ============================================================ */
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    @media print {
+      html, body {
+        width: 1280px;
+        height: auto;
+        overflow: visible;
+        background: var(--canvas);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      #app {
+        display: block;
+        width: 1280px;
+        height: auto;
+        background: var(--canvas);
+      }
+      #deck-viewport {
+        transform: none !important;
+        width: 1280px;
+        height: auto;
+        box-shadow: none;
+        overflow: visible;
+      }
+      #hud, #progress-track, #overview-modal, #toast {
+        display: none !important;
+      }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="deck-viewport">
+      <div id="progress-track"><div id="progress-fill"></div></div>
+
+      <!-- ========================================================
+           SLIDE 01 : COVER — LIGHT TABLE & SPACING CHART
+           ======================================================== -->
+      <section class="slide active" data-title="Cover — Armicontents" data-section="Profile">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)">
+            <span>Armicontents</span>
+            <span class="keyframe-diamond" aria-hidden="true"></span>
+          </div>
+          <nav class="scene-nav" aria-label="슬라이드 바로가기">
+            <button class="scene-nav-link here" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>01</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="cover-top-strip">
+            <div>
+              <h1 class="display-name">Armicontents</h1>
+              <p class="product-line">Art &amp; Media Contents · 2026 Company Profile</p>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px; padding-bottom:4px;">
+              <span class="live-pill"><span class="live-dot"></span>2026 프로젝트 기획·연출 문의 가능</span>
+              <span style="font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums;">주식회사 아미콘텐츠 · Est. 2023.07.07 · Yongin, KR</span>
+            </div>
+          </div>
+
+          <div class="cover-grid">
+            <!-- Left: Animator's Light Table (ONLY surface with graph paper) + Easing Control -->
+            <div class="light-table-wrap">
+              <div class="light-table">
+                <div class="lt-meta-bar">
+                  <span>Light table · 7-frame spacing study</span>
+                  <span>001 Event · 002 Sports · 003 Research · 004 Media &amp; CG</span>
+                </div>
+
+                <!-- 6 Raspberry Onion Skins + 1 Full-Color Key Frame -->
+                <div class="onion-stage" id="onion-stage">
+                  <div class="onion-frame ghost" data-f="0"></div>
+                  <div class="onion-frame ghost" data-f="1"></div>
+                  <div class="onion-frame ghost" data-f="2"></div>
+                  <div class="onion-frame ghost" data-f="3"></div>
+                  <div class="onion-frame ghost" data-f="4"></div>
+                  <div class="onion-frame ghost" data-f="5"></div>
+                  <div class="onion-frame keyframe" data-f="6">
+                    <div>
+                      <div class="kf-header">
+                        <span style="color:var(--accent);">Key frame 07 / 07</span>
+                        <span>Event · Media · R&amp;D</span>
+                      </div>
+                      <div class="kf-title">주식회사 아미콘텐츠</div>
+                      <p style="font-size:12.5px; color:var(--body); margin-top:4px; line-height:1.5;">
+                        고객에게 특별하고 유쾌한 경험을 제공하는 이벤트 연출·학술연구용역·영상콘텐츠 전문 크리에이티브 그룹입니다.
+                      </p>
+                    </div>
+                    <div class="kf-disciplines">
+                      <span><strong>01</strong>대형 축제 · 국가 메가이벤트 총괄 연출</span>
+                      <span><strong>02</strong>전국체전 · 올림픽 성화봉송 문화행사</span>
+                      <span><strong>03</strong>정부·지자체 박람회 타당성 학술연구용역</span>
+                      <span><strong>04</strong>홍보영상 · 3D CG · 미디어아트 제작</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Spacing Chart (ticks + raspberry diamonds) -->
+                <div class="spacing-chart-box">
+                  <div class="spacing-track" id="spacing-track">
+                    <div class="spacing-line"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Easing Curve Panel -->
+              <div class="easing-bar">
+                <div class="easing-chips" role="group" aria-label="스페이싱 곡선 선택">
+                  <button class="chip clickable selected" onclick="setEasing('easeOut', this)">Ease out</button>
+                  <button class="chip clickable" onclick="setEasing('linear', this)">Linear</button>
+                  <button class="chip clickable" onclick="setEasing('spring', this)">Spring</button>
+                  <button class="chip clickable" onclick="setEasing('anticipate', this)">Anticipate</button>
+                </div>
+                <span class="easing-caption" id="easing-caption">Planning → Creative → Output → Report</span>
+              </div>
+            </div>
+
+            <!-- Right: Editorial Company Spec Panel -->
+            <aside class="paper-panel cover-aside">
+              <div>
+                <div class="scene-label"><span class="scene-num">01</span>Company profile</div>
+                <div style="margin-top:14px; display:flex; align-items:center; gap:12px;">
+                  <svg width="44" height="32" viewBox="0 0 92 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AMC Symbol">
+                    <path d="M6 58L28 8L46 46L62 16V58" stroke="#1C1915" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+                    <path d="M21 48L28 34L35 48H21Z" fill="#A8336F"/>
+                    <path d="M84 18C76 11 64 15 62 28C60 41 70 53 84 48" stroke="#1C1915" stroke-width="6" stroke-linecap="square"/>
+                    <rect x="74" y="25" width="4.5" height="4.5" fill="#A8336F"/>
+                    <rect x="80" y="29" width="4.5" height="4.5" fill="#A8336F"/>
+                    <rect x="86" y="33" width="4.5" height="4.5" fill="#A8336F"/>
+                    <rect x="74" y="35" width="4.5" height="4.5" fill="#6F6A72"/>
+                  </svg>
+                  <div>
+                    <div style="font-family:var(--font-serif); font-size:21px; color:var(--ink); line-height:1.15;">(주)아미콘텐츠</div>
+                    <div style="font-size:11.5px; color:var(--muted);">Armicontents Co., Ltd.</div>
+                  </div>
+                </div>
+
+                <div class="spec-list" style="margin-top:18px;">
+                  <div class="spec-row"><span class="spec-key">기업명</span><span class="spec-val">주식회사 아미콘텐츠</span></div>
+                  <div class="spec-row"><span class="spec-key">설립일</span><span class="spec-val">2023. 07. 07</span></div>
+                  <div class="spec-row"><span class="spec-key">대표이사</span><span class="spec-val">문준영 대표이사</span></div>
+                  <div class="spec-row"><span class="spec-key">핵심 분야</span><span class="spec-val accent">Event · Media · R&amp;D</span></div>
+                  <div class="spec-row"><span class="spec-key">소재지</span><span class="spec-val">경기도 용인시 기흥구</span></div>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <p style="font-size:11.5px; color:var(--muted); line-height:1.5;">
+                  키보드 방향키(←/→) 또는 하단 컨트롤러로 이동하며, 목차 슬라이드에서 원하는 섹션으로 바로 이동할 수 있습니다.
+                </p>
+                <button class="btn-ink" style="width:100%;" onclick="goToSlide(1)">
+                  <span>회사소개서 살펴보기</span>
+                  <span class="arrow">→</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">Armicontents · Media Art &amp; Video Production</span>
+          <span>01 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 02 : INDEX (INTERACTIVE ROADMAP)
+           ======================================================== -->
+      <section class="slide" data-title="Index — 목차" data-section="Index">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)"><span>Armicontents</span><span class="keyframe-diamond"></span></div>
+          <nav class="scene-nav">
+            <button class="scene-nav-link" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link here" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>02</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="section-head">
+            <div class="scene-label"><span class="scene-num">02</span>Index &amp; Presentation Roadmap</div>
+            <div class="section-head-row">
+              <h2 class="serif-heading">Presentation index</h2>
+              <p class="head-note">아미콘텐츠의 기업 개요와 핵심 사업 역량, 4단계 실행 프로세스, 그리고 주요 공공·기업 프로젝트 레퍼런스를 항목 클릭으로 바로 이동해 확인하실 수 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="index-grid">
+            <div class="paper-panel index-card">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div class="scene-label"><span class="scene-num">P1</span>About &amp; Capability</div>
+                  <span class="chip lilac">Slides 03–07</span>
+                </div>
+                <div class="index-list">
+                  <div class="index-row" onclick="goToSlide(2)">
+                    <span class="idx-num">03</span>
+                    <div><span class="idx-title">General Information &amp; Vision</span><span class="idx-sub">기업 개요, 미션·비전 및 기본 현황</span></div>
+                    <span style="color:var(--muted);">→</span>
+                  </div>
+                  <div class="index-row" onclick="goToSlide(3)">
+                    <span class="idx-num">04</span>
+                    <div><span class="idx-title">Service Scope</span><span class="idx-sub">컨벤션 · 세레머니 · 이벤트 · 미디어 · 연구용역</span></div>
+                    <span style="color:var(--muted);">→</span>
+                  </div>
+                  <div class="index-row" onclick="goToSlide(4)">
+                    <span class="idx-num">05</span>
+                    <div><span class="idx-title">Industry Scope</span><span class="idx-sub">6대 핵심 산업 영역 및 통합 디렉팅 역량</span></div>
+                    <span style="color:var(--muted);">→</span>
+                  </div>
+                  <div class="index-row" onclick="goToSlide(5)">
+                    <span class="idx-num">06</span>
+                    <div><span class="idx-title">BTL Marketing &amp; Process</span><span class="idx-sub">Planning → Creative → Output → Report 4단계 프로세스</span></div>
+                    <span style="color:var(--muted);">→</span>
+                  </div>
+                  <div class="index-row" onclick="goToSlide(6)">
+                    <span class="idx-num">07</span>
+                    <div><span class="idx-title">Creative R&amp;D System</span><span class="idx-sub">Event Concept Package &amp; 8개 카테고리 50+ 소재 DB</span></div>
+                    <span style="color:var(--muted);">→</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="paper-panel index-card">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div class="scene-label"><span class="scene-num">P2</span>Works &amp; Partnership</div>
+                  <span class="chip study">Slides 08–12</span>
+                </div>
+                <div class="index-list">
+                  <div class="index-row" onclick="goToSlide(7)">
+                    <span class="idx-num">08</span>
+                    <div><span class="idx-title">Festival &amp; Mega Sports</span><span class="idx-sub">국가 박람회 폐막식, 올림픽·전국체전 성화봉송, 지역 축제</span></div>
+                    <span style="color:var(--muted);">→</span>
+                  </div>
+                  <div class="index-row" onclick="goToSlide(8)">
+                    <span class="idx-num">09</span>
+                    <div><span class="idx-title">Promotion &amp; Public R&amp;D</span><span class="idx-sub">대형 박람회 총괄, 브랜드 프로모션 및 정부 타당성 연구용역</span></div>
+                    <span style="color:var(--muted);">→</span>
+                  </div>
+                  <div class="index-row" onclick="goToSlide(9)">
+                    <span class="idx-num">10</span>
+                    <div><span class="idx-title">Media, Video &amp; 3D CG</span><span class="idx-sub">토목·SOC, 에너지·기업 홍보영상, 웹예능 및 미디어아트</span></div>
+                    <span style="color:var(--muted);">→</span>
+                  </div>
+                  <div class="index-row" onclick="goToSlide(10)">
+                    <span class="idx-num">11</span>
+                    <div><span class="idx-title">Clients &amp; Partners</span><span class="idx-sub">공공기관·지자체·대기업·방송사 주요 파트너십 네트워크</span></div>
+                    <span style="color:var(--muted);">→</span>
+                  </div>
+                  <div class="index-row" onclick="goToSlide(11)">
+                    <span class="idx-num">12</span>
+                    <div><span class="idx-title">Contact &amp; Inquiry</span><span class="idx-sub">프로젝트 기획·제작 문의 및 공식 연락처</span></div>
+                    <span style="color:var(--muted);">→</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">Armicontents · 02 Chapters · 12 Slides · 16:9 Widescreen</span>
+          <button class="foot-back" onclick="goToSlide(0)">Back to frame one</button>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 03 : ABOUT — STATEMENT, MISSION/VISION & INFO
+           ======================================================== -->
+      <section class="slide" data-title="About — 기업 개요 및 비전" data-section="About">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)"><span>Armicontents</span><span class="keyframe-diamond"></span></div>
+          <nav class="scene-nav">
+            <button class="scene-nav-link" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link here" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>03</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body" style="gap:14px;">
+          <div class="section-head">
+            <div class="scene-label"><span class="scene-num">03</span>About Armicontents</div>
+            <div class="section-head-row">
+              <h2 class="serif-heading" style="font-size:32px;">기존의 제작 의도를 넘어 새로움을 설계하는 크리에이티브 파트너</h2>
+              <span class="chip lilac">Est. 2023.07.07</span>
+            </div>
+          </div>
+
+          <!-- Hairline-framed statement sentence (DESIGN.MD rule) -->
+          <div class="statement-band">
+            <p class="statement-serif">
+              아미콘텐츠는 <span class="hl">이벤트 행사 대행</span> · <span class="hl">스포츠행사</span> · <span class="hl">학술 연구용역</span> 및 <span class="hl">영상 제작</span> 전문 기업으로서, 정교한 기획과 압도적인 현장 연출력으로 고객의 목표 달성을 완성합니다.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-left">
+              <div class="mv-row">
+                <article class="paper-panel quote-card">
+                  <div>
+                    <span class="quote-mark">“</span>
+                    <div class="scene-label" style="margin-bottom:8px;"><span class="scene-num">M</span>Mission</div>
+                    <p class="quote-text">고객에게 특별하고 유쾌한 경험을 제공합니다</p>
+                  </div>
+                  <p style="font-size:12.5px; color:var(--body); line-height:1.55;">
+                    단순한 행사 진행이나 영상 납품을 넘어, 참여자와 시청자의 기억에 오래 남는 브랜드 경험을 디자인합니다.
+                  </p>
+                </article>
+
+                <article class="paper-panel quote-card">
+                  <div>
+                    <span class="quote-mark">“</span>
+                    <div class="scene-label" style="margin-bottom:8px;"><span class="scene-num">V</span>Vision</div>
+                    <p class="quote-text">국내외 최고의 Event Experience 기획과 연출로 고객의 목표 달성을 돕습니다</p>
+                  </div>
+                  <p style="font-size:12.5px; color:var(--body); line-height:1.55;">
+                    오프라인 메가이벤트부터 디지털 미디어아트·3D CG까지 경계 없는 크리에이티브 솔루션을 제시합니다.
+                  </p>
+                </article>
+              </div>
+
+              <div class="kpi-row">
+                <div class="paper-panel kpi-card">
+                  <div class="kpi-num">5<span>+</span> Domains</div>
+                  <span style="font-size:12px; color:var(--muted);">컨벤션·세레머니·스포츠·미디어·연구용역</span>
+                </div>
+                <div class="paper-panel kpi-card">
+                  <div class="kpi-num">300<span>+</span> Booths</div>
+                  <span style="font-size:12px; color:var(--muted);">국가 박람회·메가이벤트 총괄 연출 경험</span>
+                </div>
+                <div class="paper-panel kpi-card">
+                  <div class="kpi-num">One-Stop</div>
+                  <span style="font-size:12px; color:var(--muted);">타당성 조사부터 연출·영상 제작까지 통합 수행</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="paper-panel about-info-panel">
+              <div>
+                <div class="scene-label"><span class="scene-num">Info</span>기업 기본 현황</div>
+                <div class="spec-list">
+                  <div class="spec-row"><span class="spec-key">기업명</span><span class="spec-val">주식회사 아미콘텐츠</span></div>
+                  <div class="spec-row"><span class="spec-key">영문명</span><span class="spec-val">ARMICONTENTS</span></div>
+                  <div class="spec-row"><span class="spec-key">설립일</span><span class="spec-val">2023년 07월 07일</span></div>
+                  <div class="spec-row"><span class="spec-key">대표이사</span><span class="spec-val">문준영</span></div>
+                  <div class="spec-row"><span class="spec-key">소재지</span><span class="spec-val">경기도 용인시 기흥구 강남서로 9</span></div>
+                  <div class="spec-row"><span class="spec-key">이메일</span><span class="spec-val accent">mjy8176@naver.com</span></div>
+                </div>
+
+                <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--rule);">
+                  <div style="font-size:11.5px; font-weight:700; color:var(--ink); margin-bottom:5px;">등록 사업영역</div>
+                  <ul style="list-style:none; display:flex; flex-direction:column; gap:3.5px; font-size:11.2px; color:var(--body); line-height:1.38;">
+                    <li>◆ 이벤트 · 서비스 프로모션 및 기업 브랜드 PR</li>
+                    <li>◆ 정부 · 공공기관 · 각종 단체 이벤트 기획 및 연출 대행</li>
+                    <li>◆ 박람회 · 엑스포 등 국내외 전시 기획 및 연출 대행</li>
+                    <li>◆ 축제 · 박람회 타당성 조사 및 실행계획 연구용역</li>
+                    <li>◆ 기업 홍보영상 · 3D CG · 다큐멘터리 · 미디어아트 제작</li>
+                  </ul>
+                </div>
+              </div>
+              <div style="font-size:10.5px; color:var(--muted); padding-top:7px; border-top:1px solid var(--rule);">
+                법인사업자 · 직접생산 및 통합 연출 수행 가능
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">About · General Information &amp; Vision</span>
+          <span>03 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 04 : SERVICE SCOPE (GLOSSARY 3x2)
+           ======================================================== -->
+      <section class="slide" data-title="Service Scope — 5대 핵심 사업영역" data-section="Business">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)"><span>Armicontents</span><span class="keyframe-diamond"></span></div>
+          <nav class="scene-nav">
+            <button class="scene-nav-link" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link here" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>04</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="section-head">
+            <div class="scene-label"><span class="scene-num">04</span>Service Scope · 5 Core Verticals</div>
+            <div class="section-head-row">
+              <h2 class="serif-heading" style="font-size:32px;">핵심 사업 영역 — 기획·연출·영상·연구 통합 포트폴리오</h2>
+              <p class="head-note">공공 메가이벤트부터 기업 컨벤션, 미디어아트 영상, 학술연구용역까지 프로젝트 전 주기를 인하우스 디렉팅으로 수행합니다.</p>
+            </div>
+          </div>
+
+          <div class="service-grid">
+            <article class="paper-panel glossary-card">
+              <div>
+                <div class="gl-top">
+                  <span class="gl-num">01 / Mice</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1915" stroke-width="1.4"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3" stroke="#a8336f"/></svg>
+                </div>
+                <h3 class="gl-title">Convention</h3>
+                <div class="gl-rule"></div>
+                <p class="gl-ko">국제 회의 · 컨퍼런스 · 포럼 통합 운영</p>
+              </div>
+              <div class="chip-wrap">
+                <span class="chip">Conference</span><span class="chip">Seminar</span><span class="chip">Symposium</span><span class="chip">Workshop</span><span class="chip">Hospitality</span>
+              </div>
+            </article>
+
+            <article class="paper-panel glossary-card">
+              <div>
+                <div class="gl-top">
+                  <span class="gl-num">02 / Stage</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1915" stroke-width="1.4"><path d="M12 3l2.4 5.2L20 9l-4 3.8 1 5.6L12 15.8 7 18.4l1-5.6L4 9l5.6-.8L12 3z" stroke="#a8336f"/></svg>
+                </div>
+                <h3 class="gl-title">Ceremony</h3>
+                <div class="gl-rule"></div>
+                <p class="gl-ko">개·폐막식 및 국가·기업 공식 의전 연출</p>
+              </div>
+              <div class="chip-wrap">
+                <span class="chip">Opening Ceremony</span><span class="chip">Closing Ceremony</span><span class="chip">Awards</span><span class="chip">Anniversary</span><span class="chip">Celebration</span>
+              </div>
+            </article>
+
+            <article class="paper-panel glossary-card">
+              <div>
+                <div class="gl-top">
+                  <span class="gl-num">03 / Live</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1915" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" stroke="#a8336f"/></svg>
+                </div>
+                <h3 class="gl-title">Event &amp; Sports</h3>
+                <div class="gl-rule"></div>
+                <p class="gl-ko">전시·쇼케이스 및 대형 스포츠·성화봉송 행사</p>
+              </div>
+              <div class="chip-wrap">
+                <span class="chip">Exhibition</span><span class="chip">Showcase</span><span class="chip">Sports Events</span><span class="chip lilac">성화봉송 문화행사</span><span class="chip lilac">지역 대표 축제</span>
+              </div>
+            </article>
+
+            <article class="paper-panel glossary-card">
+              <div>
+                <div class="gl-top">
+                  <span class="gl-num">04 / Production</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1915" stroke-width="1.4"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3" stroke="#a8336f"/></svg>
+                </div>
+                <h3 class="gl-title">Media &amp; Video</h3>
+                <div class="gl-rule"></div>
+                <p class="gl-ko">홍보영상 · 3D CG · 다큐멘터리 · 미디어아트</p>
+              </div>
+              <div class="chip-wrap">
+                <span class="chip">기업홍보영상</span><span class="chip">3D CG 제작</span><span class="chip">다큐멘터리</span><span class="chip">멀티미디어</span><span class="chip study">토목·건축 기술영상</span>
+              </div>
+            </article>
+
+            <article class="paper-panel glossary-card">
+              <div>
+                <div class="gl-top">
+                  <span class="gl-num">05 / Public R&amp;D</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1915" stroke-width="1.4"><path d="M4 19V5h12l4 4v10H4z"/><path d="M8 12h8M8 15h5" stroke="#a8336f"/></svg>
+                </div>
+                <h3 class="gl-title">학술연구용역</h3>
+                <div class="gl-rule"></div>
+                <p class="gl-ko">박람회·축제 타당성 조사 및 마스터플랜 수립</p>
+              </div>
+              <div class="chip-wrap">
+                <span class="chip">EXPO 타당성 조사</span><span class="chip">Festival 발전전략</span><span class="chip">Event 실행계획</span><span class="chip">지역 활성화 연구</span>
+              </div>
+            </article>
+
+            <article class="paper-panel glossary-card dark-screen">
+              <div>
+                <div class="gl-top">
+                  <span class="gl-num" style="color:#f4e4ec;">06 / Turnkey Synergy</span>
+                  <span class="keyframe-diamond"></span>
+                </div>
+                <h3 class="gl-title">Event + Media Synergy</h3>
+                <div class="gl-rule"></div>
+                <p class="gl-ko">현장 연출과 영상 제작의 완벽한 결합</p>
+              </div>
+              <p style="font-size:12.2px; line-height:1.58; color:rgba(255,255,255,0.82);">
+                무대 LED 미디어아트, 오프닝·주제영상, 스팟 홍보영상과 현장 총괄 연출을 단일 디렉터 체계로 통합 제작하여 메시지 일관성과 비용 효율을 극대화합니다.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">Business · 5 Core Service Verticals</span>
+          <span>04 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 05 : INDUSTRY SCOPE (6-AXIS)
+           ======================================================== -->
+      <section class="slide" data-title="Industry Scope — 6대 산업 역량" data-section="Business">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)"><span>Armicontents</span><span class="keyframe-diamond"></span></div>
+          <nav class="scene-nav">
+            <button class="scene-nav-link" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link here" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>05</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="section-head">
+            <div class="scene-label"><span class="scene-num">05</span>Industry Scope · 6-Axis Capability Model</div>
+            <div class="section-head-row">
+              <h2 class="serif-heading" style="font-size:32px;">6대 산업 영역을 아우르는 입체적 수행 역량</h2>
+              <span class="chip study">Public &amp; Enterprise</span>
+            </div>
+          </div>
+
+          <div class="industry-grid">
+            <aside class="paper-panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <p class="product-line" style="font-size:19px;">Six disciplines, one director’s desk</p>
+                <p style="font-size:13.5px; line-height:1.62; color:var(--body); margin-top:12px;">
+                  공공기관·지자체·대기업·스포츠 연맹 등 다양한 발주처의 특성에 최적화된 전문 조직과 협력 네트워크를 가동합니다.
+                </p>
+              </div>
+              <div>
+                <div style="font-size:12px; font-weight:700; color:var(--ink); margin-bottom:10px;">핵심 강점</div>
+                <div class="spec-list">
+                  <div class="spec-row"><span class="spec-key">Public Sector</span><span class="spec-val accent">중앙부처·지자체 다수</span></div>
+                  <div class="spec-row"><span class="spec-key">Directing</span><span class="spec-val">총감독 직접 리딩</span></div>
+                  <div class="spec-row"><span class="spec-key">Safety First</span><span class="spec-val">대규모 군중 안전관리</span></div>
+                </div>
+              </div>
+            </aside>
+
+            <div class="ind-cards">
+              <article class="paper-panel ind-card">
+                <div class="ind-badge">01</div>
+                <div>
+                  <h3 class="ind-name">행사 대행운영</h3>
+                  <p class="ind-desc">국가 기념식, 추모행사, 국제 컨퍼런스, VIP 의전 및 기업 연례행사의 기획부터 현장 총괄 운영까지 완결 수행</p>
+                </div>
+              </article>
+              <article class="paper-panel ind-card">
+                <div class="ind-badge">02</div>
+                <div>
+                  <h3 class="ind-name">축제 개발 · 운영 연출</h3>
+                  <p class="ind-desc">박람회 개·폐막식, 지자체 대표 문화축제, 야간 루미나리에·EDM 페스티벌 등 지역 정체성을 살린 콘텐츠 개발 및 총괄 연출</p>
+                </div>
+              </article>
+              <article class="paper-panel ind-card">
+                <div class="ind-badge">03</div>
+                <div>
+                  <h3 class="ind-name">정부 연구용역</h3>
+                  <p class="ind-desc">국제 박람회 타당성 조사, 기본·실행계획 수립, 지역 문화자원 발전방향 연구 등 정책 의사결정을 뒷받침하는 전문 리서치</p>
+                </div>
+              </article>
+              <article class="paper-panel ind-card">
+                <div class="ind-badge">04</div>
+                <div>
+                  <h3 class="ind-name">영상 · 3D CG 제작</h3>
+                  <p class="ind-desc">SOC·토목·플랜트 3D 시뮬레이션, 기업 브랜드 필름, 드론 항공촬영, 행사 오프닝·다큐멘터리 및 웹예능 제작</p>
+                </div>
+              </article>
+              <article class="paper-panel ind-card">
+                <div class="ind-badge">05</div>
+                <div>
+                  <h3 class="ind-name">브랜드 마케팅 기획</h3>
+                  <p class="ind-desc">BTL 프로모션, 팝업·체험존 공간 마케팅, 신제품 런칭 쇼케이스 및 온·오프라인 통합 브랜드 PR 캠페인 전개</p>
+                </div>
+              </article>
+              <article class="paper-panel ind-card">
+                <div class="ind-badge">06</div>
+                <div>
+                  <h3 class="ind-name">공연 연출</h3>
+                  <p class="ind-desc">성화봉송 문화행사, 주제공연, 아티스트 섭외, 특수효과·음향·조명·대형 LED 미디어 쇼를 결합한 라이브 스테이지 연출</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">Business · 6-Axis Industry Scope</span>
+          <span>05 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 06 : EXECUTION PROCESS (4-STAGE MATRIX)
+           ======================================================== -->
+      <section class="slide" data-title="Process — 4단계 통합 실행 프로세스" data-section="Process">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)"><span>Armicontents</span><span class="keyframe-diamond"></span></div>
+          <nav class="scene-nav">
+            <button class="scene-nav-link" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link here" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>06</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body" style="gap:12px;">
+          <div class="section-head">
+            <div class="scene-label"><span class="scene-num">06</span>Execution Process · 4-Stage Framework</div>
+            <div class="section-head-row">
+              <h2 class="serif-heading" style="font-size:30px;">체계적인 4단계 프로모션 · 프로젝트 실행 매트릭스</h2>
+              <span class="chip lilac">Planning → Creative → Output → Report</span>
+            </div>
+          </div>
+
+          <div class="paper-panel process-panel">
+            <div class="proc-head">
+              <div>Track / Domain</div>
+              <div><span class="proc-step-num">01</span> Planning</div>
+              <div><span class="proc-step-num">02</span> Creative</div>
+              <div><span class="proc-step-num">03</span> Output</div>
+              <div><span class="proc-step-num">04</span> Report</div>
+            </div>
+
+            <div class="proc-body">
+              <div class="proc-col-tracks">
+                <div class="proc-track"><span class="proc-track-sub">Promotion</span><span class="proc-track-name"><span class="proc-track-pill"></span>Consulting</span></div>
+                <div class="proc-track"><span class="proc-track-sub">Promotion</span><span class="proc-track-name"><span class="proc-track-pill"></span>Execute</span></div>
+                <div class="proc-track"><span class="proc-track-sub">Space</span><span class="proc-track-name"><span class="proc-track-pill"></span>Promotion</span></div>
+                <div class="proc-track"><span class="proc-track-sub">Experience</span><span class="proc-track-name"><span class="proc-track-pill"></span>Promotion</span></div>
+                <div class="proc-track"><span class="proc-track-sub">Manpower</span><span class="proc-track-name"><span class="proc-track-pill"></span>Outsourcing</span></div>
+                <div class="proc-track"><span class="proc-track-sub">Advertisement</span><span class="proc-track-name"><span class="proc-track-pill"></span>Promotion</span></div>
+              </div>
+
+              <div class="proc-plan">
+                <div style="font-size:11.5px; font-weight:700; color:var(--accent);">Foundation</div>
+                <ul>
+                  <li>고객 및 브랜드 심층 이해·연구</li>
+                  <li>경쟁사 및 시장 환경 분석</li>
+                  <li>클라이언트 밀착 면담</li>
+                  <li>소비자·참가자 트렌드 분석</li>
+                  <li>New PR · 마케팅 전략 수립</li>
+                  <li>최적 프로모션 실행안 도출</li>
+                  <li>타깃 오디언스 니즈 정밀 진단</li>
+                </ul>
+              </div>
+
+              <div class="proc-col-6">
+                <div class="proc-cell">• 정확한 시장조사·분석 기반 컨셉 도출<br />• 다양하고 새로운 프로모션 아이디어 설계</div>
+                <div class="proc-cell">• 행사 성격에 맞춘 차별화 연출 시나리오<br />• 관람객 몰입형 스테이지·동선 구성</div>
+                <div class="proc-cell">• 높은 Visual Quality 레이아웃 시안 구축<br />• 효율성 높은 공간 운영안 도출</div>
+                <div class="proc-cell">• 최적 체험장소 섭외 및 동선 설계<br />• 참여도 높은 인터랙티브 체험 프로그램</div>
+                <div class="proc-cell">• 프로젝트 사전 교육 및 이해도 증진<br />• 고객응대 CS 프로그램 트레이닝</div>
+                <div class="proc-cell">• 4대 매체 · 온라인 · 뉴미디어 전략 기획<br />• 타깃 맞춤형 영상·디지털 크리에이티브</div>
+              </div>
+
+              <div class="proc-col-6">
+                <div class="proc-cell">• 고객사 Needs에 부합하는 맞춤 제안<br />• 중장기 마케팅·행사 마스터플랜 컨설팅</div>
+                <div class="proc-cell">• 고객 및 소비자 만족도 극대화<br />• 완성도 높은 무결점 현장 행사 진행</div>
+                <div class="proc-cell">• 내방객 증대 및 브랜드 이미지 상승<br />• 현장 공간 프로그램 안정적 운영</div>
+                <div class="proc-cell">• 안전을 최우선으로 한 체험 행사 운영<br />• 현장 혼잡도 제어 및 리스크 매니지먼트</div>
+                <div class="proc-cell">• 투입 인력 실시간 서포트 및 관리<br />• 체크리스트 기반 수시 관리사항 점검</div>
+                <div class="proc-cell">• 광고주 마케팅 상황에 최대 효과 창출<br />• 전략적 미디어 믹스 및 확산 모델 실행</div>
+              </div>
+
+              <div class="proc-report">
+                <div class="proc-rep-cell">
+                  <strong>마스터플랜 보고서</strong>
+                  <span>홍보·마케팅 컨설팅 최종 결과 보고서 작성</span>
+                </div>
+                <div class="proc-rep-cell">
+                  <strong style="color:var(--accent);">통합 성과 · 사후 리포트</strong>
+                  <span>• 단기·중기 결과 보고서 작성</span>
+                  <span>• 소비자 반응도·만족도 분석</span>
+                  <span>• 참여고객 리스트 DB화</span>
+                  <span>• 차년도 사후 관리 컨설팅</span>
+                </div>
+                <div class="proc-rep-cell">
+                  <strong>효과 분석 리서치</strong>
+                  <span>• 광고효과 정성/정량 분석<br />• FGI (Focus Group Interview)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">Process · 4-Stage Integrated Execution</span>
+          <span>06 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 07 : CREATIVE R&D SYSTEM
+           ======================================================== -->
+      <section class="slide" data-title="Creative R&D — 기획 및 소재 시스템" data-section="R&D">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)"><span>Armicontents</span><span class="keyframe-diamond"></span></div>
+          <nav class="scene-nav">
+            <button class="scene-nav-link" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link here" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>07</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="section-head">
+            <div class="scene-label"><span class="scene-num">07</span>Creative R&amp;D · 8 Categories · 50+ Modules</div>
+            <div class="section-head-row">
+              <h2 class="serif-heading" style="font-size:32px;">글로벌 벤치마킹과 지식 축적에서 나오는 차별화된 아이디어</h2>
+              <p class="head-note">회의실의 단편적인 아이디어에 의존하지 않고, 전 세계의 문화·기술·미디어 트렌드를 구조화한 자체 R&amp;D 아카이브로 검증된 크리에이티브를 제공합니다.</p>
+            </div>
+          </div>
+
+          <div class="rd-grid">
+            <article class="paper-panel rd-card">
+              <div>
+                <span class="chip lilac">01 · Concept Package</span>
+                <h3 class="rd-title">Event Concept Package</h3>
+                <p class="rd-copy" style="margin-top:10px;">
+                  이벤트는 현장과 목적에 따라 정교하게 커스터마이징되어야 합니다. 아미콘텐츠는 시장의 니즈가 높고 클라이언트가 명확한 방향성을 요구하는 핵심 아이템을 선별하여, 깊이 있는 케이스 스터디와 분석을 통해 <strong>소재별 검증 패키지</strong>를 지속적으로 구축합니다.
+                </p>
+              </div>
+              <div class="rd-pillars">
+                <div class="rd-pillar"><span>Benefit 01</span>검증된 리소스 즉시 투입</div>
+                <div class="rd-pillar"><span>Benefit 02</span>한 단계 깊은 크리에이티브</div>
+                <div class="rd-pillar"><span>Benefit 03</span>기획 리드타임 단축</div>
+                <div class="rd-pillar"><span>Benefit 04</span>클라이언트 맞춤 커스텀</div>
+              </div>
+            </article>
+
+            <article class="paper-panel rd-card">
+              <div>
+                <span class="chip study">02 · Live Utility Archive</span>
+                <h3 class="rd-title">Creative Source Architecture</h3>
+                <p class="rd-copy" style="margin-top:10px;">
+                  더욱 특별하고 창의적인 이벤트를 원하는 고객의 기대를 충족하기 위해, 전 세계의 사회적·문화적·기술적 소재를 체계적으로 연구하고 DB화합니다. <strong>8개 대분류 · 50여 세부 항목</strong>으로 구조화된 아카이브와 시즌별 핫이슈 키워드 패키지를 현장에 즉시 적용합니다.
+                </p>
+              </div>
+              <div class="rd-pillars">
+                <div class="rd-pillar"><span>Source 01</span>글로벌 방송 · 미디어 포맷</div>
+                <div class="rd-pillar"><span>Source 02</span>전통 문화 · 헤리티지</div>
+                <div class="rd-pillar"><span>Source 03</span>엔터테인먼트 · 순수예술</div>
+                <div class="rd-pillar"><span>Source 04</span>첨단 과학기술 · 인터랙션</div>
+              </div>
+            </article>
+
+            <aside class="paper-panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="scene-label"><span class="scene-num">DB</span>데이터 기반 기획 체계</div>
+                <!-- Mini position-over-time curve diagram -->
+                <svg width="100%" height="74" viewBox="0 0 260 74" fill="none" style="margin-top:12px;">
+                  <line x1="8" y1="62" x2="252" y2="62" stroke="rgba(28,25,21,0.16)" stroke-width="1"/>
+                  <line x1="8" y1="12" x2="8" y2="62" stroke="rgba(28,25,21,0.16)" stroke-width="1"/>
+                  <path d="M8 60 C 56 58, 92 14, 248 12" stroke="#a8336f" stroke-width="2" fill="none"/>
+                  <circle cx="8" cy="60" r="3.5" fill="#1c1915"/>
+                  <circle cx="62" cy="48" r="3" fill="#a8336f"/>
+                  <circle cx="118" cy="24" r="3" fill="#a8336f"/>
+                  <circle cx="182" cy="15" r="3" fill="#a8336f"/>
+                  <rect x="244" y="8" width="7" height="7" transform="rotate(45 247.5 11.5)" fill="#a8336f"/>
+                </svg>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
+                  <div style="padding:12px; border-radius:12px; background:var(--canvas);">
+                    <div style="font-family:var(--font-serif); font-size:34px; line-height:1; color:var(--accent);">08</div>
+                    <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">핵심 카테고리 분류</div>
+                  </div>
+                  <div style="padding:12px; border-radius:12px; background:var(--canvas);">
+                    <div style="font-family:var(--font-serif); font-size:34px; line-height:1; color:var(--ink);">50+</div>
+                    <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">세부 크리에이티브 모듈</div>
+                  </div>
+                </div>
+
+                <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--rule);">
+                  <div style="font-size:12px; font-weight:700; color:var(--ink); margin-bottom:7px;">Designed for</div>
+                  <ul style="list-style:none; display:flex; flex-direction:column; gap:6px; font-size:11.8px; color:var(--body); line-height:1.45;">
+                    <li>◆ 차별화된 주제공연과 오프닝 연출이 필요한 국가·지자체 축제</li>
+                    <li>◆ 명확한 성과 지표와 타당성 논리가 필요한 공공 박람회</li>
+                    <li>◆ 최신 기술·미디어아트 결합을 원하는 기업 브랜드 쇼케이스</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="spec-row" style="border-top:1px solid var(--rule); padding-top:10px;">
+                <span class="spec-key">Update Cycle</span>
+                <span class="spec-val accent">Seasonal + Trend</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">R&amp;D · Creative Package &amp; Archive System</span>
+          <span>07 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 08 : WORKS 01 — INTERACTIVE TIMELINE (FESTIVAL & SPORTS)
+           ======================================================== -->
+      <section class="slide" data-title="Works 01 — 축제·메가이벤트·스포츠" data-section="Works">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)"><span>Armicontents</span><span class="keyframe-diamond"></span></div>
+          <nav class="scene-nav">
+            <button class="scene-nav-link" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link here" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>08</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body" style="gap:12px;">
+          <div class="section-head">
+            <div class="scene-label"><span class="scene-num">08</span>Portfolio 01 · Festival &amp; Mega Sports</div>
+            <div class="section-head-row">
+              <h2 class="serif-heading" style="font-size:31px;">대한민국 대표 축제 · 박람회 · 메가 스포츠 연출 실적</h2>
+              <p class="head-note">올림픽·전국체전 성화봉송부터 국가정원박람회 폐막식까지, 타임라인 클립을 클릭해 주요 실적을 강조 확인해 보세요.</p>
+            </div>
+          </div>
+
+          <!-- DESIGN.MD Signature Timeline (2 tracks: Work lilac + Study pink, Now playhead) -->
+          <div class="paper-panel timeline-card">
+            <div class="tl-ruler">
+              <span>2015</span><span>2017</span><span>2019</span><span>2021</span><span>2022</span><span>2023</span><span>2024–2025</span>
+              <span class="tl-now">Now · 2026</span>
+            </div>
+            <div class="tl-track">
+              <span class="tl-track-label">Expo &amp; Festival</span>
+              <div class="tl-clips">
+                <button class="tl-clip work" onclick="selectWorkClip('damyang', this)">2015 담양대나무박람회</button>
+                <button class="tl-clip work" onclick="selectWorkClip('baekje', this)">2021–2023 한성백제문화제</button>
+                <button class="tl-clip work" onclick="selectWorkClip('gurye', this)">2022 구례 EDM</button>
+                <button class="tl-clip work selected" onclick="selectWorkClip('suncheon', this)">2023 순천만국제정원박람회 폐막식</button>
+                <button class="tl-clip work" onclick="selectWorkClip('health', this)">2023 서울헬스쇼</button>
+              </div>
+            </div>
+            <div class="tl-track">
+              <span class="tl-track-label">Sports &amp; Recent</span>
+              <div class="tl-clips">
+                <button class="tl-clip study" onclick="selectWorkClip('pyeongchang', this)">2017 평창올림픽 성화봉송</button>
+                <button class="tl-clip study" onclick="selectWorkClip('sports100', this)">2019 제100회 전국체전</button>
+                <button class="tl-clip study" onclick="selectWorkClip('sports23', this)">2023 전국체전 성화봉송</button>
+                <button class="tl-clip study" onclick="selectWorkClip('recent', this)">2024–2026 시흥 갯골축제 · 세계어촌대회 외</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="works-cols">
+            <div class="paper-panel work-panel">
+              <div>
+                <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">National Expo &amp; Festivals</div>
+                <div class="work-item hl-row" data-work="suncheon">
+                  <span class="w-yr">2023</span>
+                  <div><div class="w-title">2023 순천만국제정원박람회 폐막식</div><div class="w-role">폐막식 총괄 기획 및 무대 연출</div></div>
+                  <span class="chip">Closing</span>
+                </div>
+                <div class="work-item" data-work="baekje">
+                  <span class="w-yr">2021–2023</span>
+                  <div><div class="w-title">한성백제문화제 (3개년 연속)</div><div class="w-role">올림픽공원 평화의 문 · 총괄 기획 및 운영</div></div>
+                  <span class="chip">Festival</span>
+                </div>
+                <div class="work-item" data-work="health">
+                  <span class="w-yr">2023</span>
+                  <div><div class="w-title">서울헬스쇼</div><div class="w-role">개막식 공식 행사 연출</div></div>
+                  <span class="chip">Opening</span>
+                </div>
+                <div class="work-item" data-work="gurye">
+                  <span class="w-yr">2022</span>
+                  <div><div class="w-title">구례 EDM 페스티벌</div><div class="w-role">뮤직 페스티벌 기획 및 라이브 연출</div></div>
+                  <span class="chip">Concert</span>
+                </div>
+                <div class="work-item" data-work="damyang">
+                  <span class="w-yr">2015</span>
+                  <div><div class="w-title">담양세계대나무박람회</div><div class="w-role">국제 박람회 현장 운영 총괄</div></div>
+                  <span class="chip">Expo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="paper-panel work-panel">
+              <div>
+                <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">Mega Sports &amp; Torch Relay</div>
+                <div class="work-item" data-work="sports23">
+                  <span class="w-yr">2023</span>
+                  <div><div class="w-title">전국체전 문화행사 / 성화봉송</div><div class="w-role">성화봉송 및 지역 축하 문화행사 기획 연출</div></div>
+                  <span class="chip">Sports</span>
+                </div>
+                <div class="work-item" data-work="sports100">
+                  <span class="w-yr">2019</span>
+                  <div><div class="w-title">제100회 전국체전 · 제39회 장애인체전</div><div class="w-role">성화봉송 문화행사 · 합화행사 · 채화행사 연출</div></div>
+                  <span class="chip">100th</span>
+                </div>
+                <div class="work-item" data-work="pyeongchang">
+                  <span class="w-yr">2017</span>
+                  <div><div class="w-title">평창동계올림픽 · 패럴림픽 성화봉송</div><div class="w-role">올림픽 성화봉송 지역 축하 문화행사 연출</div></div>
+                  <span class="chip">Olympic</span>
+                </div>
+              </div>
+
+              <div data-work="recent" style="padding:12px 14px; border-radius:var(--r-md); background:var(--canvas); border:1px solid var(--rule);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span style="font-size:12px; font-weight:700; color:var(--ink);">2024–2026 Recent Tracks</span>
+                  <span class="chip study" style="height:22px; font-size:10.5px;">Updated</span>
+                </div>
+                <div class="chip-wrap">
+                  <span class="chip">시흥시 갯골축제 연출단</span>
+                  <span class="chip">2025 세계어촌대회</span>
+                  <span class="chip">송파 루미나리에 · 벚꽃축제</span>
+                  <span class="chip">경기도·전라남도체육대회</span>
+                  <span class="chip">국가 추모행사 대행용역</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">Works 01 · Festival, Expo &amp; Mega Sports</span>
+          <span>08 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 09 : WORKS 02 — PROMOTION & PUBLIC R&D
+           ======================================================== -->
+      <section class="slide" data-title="Works 02 — 프로모션 및 정부 연구용역" data-section="Works">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)"><span>Armicontents</span><span class="keyframe-diamond"></span></div>
+          <nav class="scene-nav">
+            <button class="scene-nav-link" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link here" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>09</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="section-head">
+            <div class="scene-label"><span class="scene-num">09</span>Portfolio 02 · Promotion &amp; Research</div>
+            <div class="section-head-row">
+              <h2 class="serif-heading" style="font-size:32px;">대형 박람회 · 브랜드 프로모션 및 정부 학술연구용역</h2>
+              <p class="head-note">300부스 이상의 대형 전시 총괄 감독 경험과 국제 박람회 타당성·실행계획 연구 역량을 겸비하고 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="promo-grid">
+            <section class="paper-panel" style="display:flex; flex-direction:column;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="scene-label"><span class="scene-num">Ex</span>Exhibition &amp; Brand Promotion</div>
+                <span class="chip lilac">300+ Booths</span>
+              </div>
+              <div class="promo-list">
+                <div class="promo-item">
+                  <div class="promo-item-top"><span class="promo-name">국제축산박람회 (KISTOCK)</span><span class="w-yr">2011–2016</span></div>
+                  <span class="w-role">300부스 이상 축산 전시 총괄 감독 · 학술대회 및 심포지엄 · 전시 및 세레머니</span>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-item-top"><span class="promo-name">축산물브랜드페스티벌</span><span class="w-yr">2011–2016</span></div>
+                  <span class="w-role">전국 축산물 브랜드 전시 및 기획 · 중소 한우·한돈 브랜드 런칭 · 브랜드 학술대회</span>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-item-top"><span class="promo-name">완도국제해조류박람회</span><span class="w-yr">2014</span></div>
+                  <span class="w-role">국제 엑스포 전시·공연 기획 연출 및 현장 운영 감독</span>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-item-top"><span class="promo-name">농협 50주년 한마음전진대회</span><span class="w-yr">2011</span></div>
+                  <span class="w-role">대통령 참관 대규모 국가급 기념행사 총괄 기획 및 연출</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="paper-panel" style="display:flex; flex-direction:column;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="scene-label"><span class="scene-num">R&amp;D</span>Government &amp; Public Research</div>
+                <span class="chip study">학술연구용역</span>
+              </div>
+              <div class="promo-list">
+                <div class="promo-item">
+                  <div class="promo-item-top"><span class="promo-name">순천만국제정원박람회 실행계획 연구용역</span><span class="w-yr">2021</span></div>
+                  <span class="w-role">2023 국제정원박람회 성공 개최를 위한 종합 실행계획 및 운영 전략 수립</span>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-item-top"><span class="promo-name">순천 4차산업혁명 박람회 타당성 조사</span><span class="w-yr">2021</span></div>
+                  <span class="w-role">미래기술 융합 박람회 개최 타당성·경제성 분석 및 기본 구상 연구</span>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-item-top"><span class="promo-name">아차산 발전방향 연구용역</span><span class="w-yr">2021</span></div>
+                  <span class="w-role">역사·생태·문화 자원을 연계한 중장기 관광·콘텐츠 발전전략 수립</span>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-item-top"><span class="promo-name">하동 국제 차(茶) 박람회 타당성 조사</span><span class="w-yr">2019</span></div>
+                  <span class="w-role">국제 승인 엑스포 추진을 위한 타당성 조사 및 콘텐츠 마스터플랜</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">Works 02 · Promotion, Exhibition &amp; Public R&amp;D</span>
+          <span>09 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 10 : WORKS 03 — DARK VIEWER + FILMSTRIP (MEDIA & 3D CG)
+           ======================================================== -->
+      <section class="slide" data-title="Works 03 — 미디어·영상·3D CG" data-section="Works">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)"><span>Armicontents</span><span class="keyframe-diamond"></span></div>
+          <nav class="scene-nav">
+            <button class="scene-nav-link" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link here" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>10</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="section-head">
+            <div class="scene-label"><span class="scene-num">10</span>Portfolio 03 · Media, Video &amp; 3D CG</div>
+            <div class="section-head-row">
+              <h2 class="serif-heading" style="font-size:32px;">미디어 · 홍보영상 · 3D CG · 기술 시뮬레이션 제작</h2>
+              <p class="head-note">고난도 토목·항만·에너지 공법 3D CG부터 대기업 어워즈, 웹예능, 지자체 브랜드 필름까지 폭넓은 영상 포트폴리오를 구축했습니다.</p>
+            </div>
+          </div>
+
+          <div class="media-layout">
+            <!-- Left: DESIGN.MD Dark Viewer (#121016) with title-safe guide + 4-frame filmstrip -->
+            <div class="viewer-col">
+              <div class="dark-viewer">
+                <div class="title-safe" aria-hidden="true"></div>
+                <div class="viewer-top">
+                  <span class="rec-badge"><span class="rec-dot"></span><span id="viewer-cat">SOC &amp; Infrastructure</span></span>
+                  <span id="viewer-counter">01 / 04</span>
+                </div>
+                <div class="viewer-center">
+                  <div class="viewer-title" id="viewer-title">토목 · 항만 · 철도 기술 홍보영상</div>
+                  <p class="viewer-desc" id="viewer-desc">대구도시철도 3호선, 제주신항·강정 3함대, 부산항 토도 제거 공법 등 고난도 토목·인프라 프로젝트를 정밀 3D CG와 항공 드론 촬영으로 시각화합니다.</p>
+                </div>
+                <div class="viewer-foot">
+                  <span id="viewer-tag">Civil Engineering Visualization · 3D CG</span>
+                  <span>16:9 Title-Safe</span>
+                </div>
+              </div>
+
+              <div class="filmstrip" role="tablist" aria-label="영상 분야 선택">
+                <button class="film-thumb active" onclick="selectReel(0)"><span class="ft-n">01</span><span class="ft-l">SOC·토목</span></button>
+                <button class="film-thumb" onclick="selectReel(1)"><span class="ft-n">02</span><span class="ft-l">에너지·기업</span></button>
+                <button class="film-thumb" onclick="selectReel(2)"><span class="ft-n">03</span><span class="ft-l">지자체·공공</span></button>
+                <button class="film-thumb" onclick="selectReel(3)"><span class="ft-n">04</span><span class="ft-l">미디어아트</span></button>
+              </div>
+            </div>
+
+            <!-- Right: All 4 Media Portfolio Cards (100% data preserved) -->
+            <div class="media-cards">
+              <article class="paper-panel media-card active" onclick="selectReel(0)">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="gl-num">01 / SOC &amp; Infrastructure</span>
+                    <span class="chip" style="height:22px; font-size:10.5px;">3D CG · Tech</span>
+                  </div>
+                  <h3>토목 · 항만 · 철도 기술 홍보영상</h3>
+                  <ul class="media-ul">
+                    <li>대구도시철도 3호선 사전 홍보영상</li>
+                    <li>제주 신항 토목 관련 영상 다수</li>
+                    <li>제주신항 · 제주강정 3함대 홍보영상</li>
+                    <li>부산항 토도 제거 공법 홍보영상</li>
+                    <li>동해항 홍보영상</li>
+                    <li>안나바 트램 경과보고 영상</li>
+                    <li>한반도 대운하 홍보영상</li>
+                    <li class="new-item">광주도시철도 2호선 영상 마스터</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="paper-panel media-card" onclick="selectReel(1)">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="gl-num">02 / Energy &amp; Enterprise</span>
+                    <span class="chip" style="height:22px; font-size:10.5px;">Corporate</span>
+                  </div>
+                  <h3>에너지 · 플랜트 · 대기업 브랜드 필름</h3>
+                  <ul class="media-ul">
+                    <li>SK SUPEX 수상자 어워즈 영상</li>
+                    <li>포스코 건설 기업 홍보영상</li>
+                    <li>KT BEMS 에너지관리시스템 홍보영상</li>
+                    <li>인도네시아 수마트라 지열발전소 영상</li>
+                    <li>고성 풍력 발전소 홍보영상</li>
+                    <li class="new-item">SK에코플랜트 · 영흥 수소전소발전</li>
+                    <li class="new-item">양양 풍력발전 드론 항공촬영</li>
+                    <li class="new-item">2024 디스플레이산업전 영상</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="paper-panel media-card" onclick="selectReel(2)">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="gl-num">03 / Public &amp; Institution</span>
+                    <span class="chip" style="height:22px; font-size:10.5px;">Government</span>
+                  </div>
+                  <h3>지자체 · 공공기관 캠페인 &amp; 다큐</h3>
+                  <ul class="media-ul">
+                    <li>거제시 공식 홍보영상</li>
+                    <li class="new-item">국민권익위원회 청렴연수원 홍보영상</li>
+                    <li class="new-item">2025 사기방지 국제컨퍼런스 영상</li>
+                    <li class="new-item">2025 K-HERO 육성지원사업 영상</li>
+                    <li class="new-item">국가 추모행사 스팟·다큐멘터리</li>
+                    <li class="new-item">평화대화 수어영상 · 공공 캠페인</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="paper-panel media-card" onclick="selectReel(3)">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="gl-num">04 / Original &amp; Media Art</span>
+                    <span class="chip study" style="height:22px; font-size:10.5px;">In-house</span>
+                  </div>
+                  <h3>오리지널 콘텐츠 · 웹예능 · 미디어아트</h3>
+                  <ul class="media-ul">
+                    <li>태권도 웹예능 "태권히어로 슈퍼잭"</li>
+                    <li class="new-item">2024 The Art Plaza 촬영·영상</li>
+                    <li class="new-item">대형 무대 LED 미디어아트 연출</li>
+                    <li class="new-item">국제행사 오프닝·주제영상 마스터</li>
+                    <li class="new-item">3D 타이틀 · 모션그래픽 패키지</li>
+                    <li class="new-item">드론 · 시네마 카메라 멀티캠 중계</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">Works 03 · Media, Video &amp; 3D CG Production</span>
+          <span>10 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 11 : CLIENTS & PARTNERSHIP WALL
+           ======================================================== -->
+      <section class="slide" data-title="Clients — 주요 고객사 및 파트너" data-section="Clients">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)"><span>Armicontents</span><span class="keyframe-diamond"></span></div>
+          <nav class="scene-nav">
+            <button class="scene-nav-link" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link here" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>11</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="section-head">
+            <div class="scene-label"><span class="scene-num">11</span>Clients &amp; Trusted Partnership</div>
+            <div class="section-head-row">
+              <h2 class="serif-heading" style="font-size:32px;">진정한 Partnership으로 함께 성장해 온 소중한 고객사</h2>
+              <p class="head-note">공공기관·지자체·글로벌 대기업·방송사와의 신뢰를 바탕으로 매 프로젝트 최고의 완성도로 보답합니다.</p>
+            </div>
+          </div>
+
+          <div class="paper-panel clients-panel">
+            <div class="client-row">
+              <div class="client-cat"><strong><span class="keyframe-diamond"></span>Public &amp; Gov</strong><span>중앙부처 · 지자체</span></div>
+              <div class="client-tile"><strong>서울특별시</strong><span>Seoul Metropolitan</span></div>
+              <div class="client-tile"><strong>순천시</strong><span>Suncheon-si</span></div>
+              <div class="client-tile"><strong>장흥군</strong><span>Jangheung County</span></div>
+              <div class="client-tile"><strong>담양군</strong><span>Damyang County</span></div>
+              <div class="client-tile"><strong>대한민국 국방부</strong><span>Ministry of Defense</span></div>
+            </div>
+
+            <div class="client-row">
+              <div class="client-cat"><strong><span class="keyframe-diamond"></span>Institutions</strong><span>공공 · 협회 · 재단</span></div>
+              <div class="client-tile"><strong>특허청</strong><span>KIPO</span></div>
+              <div class="client-tile"><strong>PyeongChang 2018</strong><span>Olympic Committee</span></div>
+              <div class="client-tile"><strong>한국산업기술협회</strong><span>KITA</span></div>
+              <div class="client-tile"><strong>태권도진흥재단</strong><span>TPF</span></div>
+              <div class="client-tile"><strong>한국공학한림원</strong><span>NAEK</span></div>
+            </div>
+
+            <div class="client-row">
+              <div class="client-cat"><strong><span class="keyframe-diamond"></span>Enterprise</strong><span>대기업 · 금융 · 산업</span></div>
+              <div class="client-tile"><strong>SK</strong><span>SK Group / Ecoplant</span></div>
+              <div class="client-tile"><strong>LG</strong><span>LG Display</span></div>
+              <div class="client-tile"><strong>삼성생명</strong><span>Samsung Life</span></div>
+              <div class="client-tile"><strong>POSCO</strong><span>POSCO E&amp;C</span></div>
+              <div class="client-tile"><strong>OCI</strong><span>OCI Holdings</span></div>
+            </div>
+
+            <div class="client-row">
+              <div class="client-cat"><strong><span class="keyframe-diamond"></span>Media &amp; Org</strong><span>방송 · IT · 협동조합</span></div>
+              <div class="client-tile"><strong>농협</strong><span>NongHyup</span></div>
+              <div class="client-tile"><strong>한돈 · 한우자조금</strong><span>Brand Committee</span></div>
+              <div class="client-tile"><strong>한글과컴퓨터</strong><span>HANCOM</span></div>
+              <div class="client-tile"><strong>한국표준협회</strong><span>KSA</span></div>
+              <div class="client-tile"><strong>KBS Media · MBC</strong><span>Broadcasting</span></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">Clients · Public, Enterprise &amp; Media Partners</span>
+          <span>11 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 12 : CONTACT & CLOSING (BRIEF PANEL + STORYBOARD)
+           ======================================================== -->
+      <section class="slide" data-title="Contact — 프로젝트 문의" data-section="Contact">
+        <header class="slide-top">
+          <div class="wordmark" onclick="goToSlide(0)"><span>Armicontents</span><span class="keyframe-diamond"></span></div>
+          <nav class="scene-nav">
+            <button class="scene-nav-link" onclick="goToSlide(0)"><span class="sn">01</span>Cover</button>
+            <button class="scene-nav-link" onclick="goToSlide(1)"><span class="sn">02</span>Index</button>
+            <button class="scene-nav-link" onclick="goToSlide(2)"><span class="sn">03</span>About</button>
+            <button class="scene-nav-link" onclick="goToSlide(3)"><span class="sn">04</span>Services</button>
+            <button class="scene-nav-link" onclick="goToSlide(5)"><span class="sn">06</span>Process</button>
+            <button class="scene-nav-link" onclick="goToSlide(7)"><span class="sn">08</span>Works</button>
+            <button class="scene-nav-link here" onclick="goToSlide(11)"><span class="sn">12</span>Contact</button>
+          </nav>
+          <div class="top-actions">
+            <button class="pdf-link" onclick="window.print()">회사소개서, PDF</button>
+            <span class="meta-counter"><strong>12</strong> / 12</span>
+          </div>
+        </header>
+
+        <div class="slide-body">
+          <div class="contact-grid">
+            <div class="contact-left">
+              <div>
+                <div class="scene-label"><span class="scene-num">12</span>Get in Touch · Start a Project</div>
+                <h2 class="closing-headline">Let’s create your<br />next experience.</h2>
+                <p class="closing-ko">
+                  행사의 첫 기획안부터 국가 메가이벤트 현장 연출, 그리고 시선을 사로잡는 홍보영상·3D CG 제작까지 — 주식회사 아미콘텐츠가 가장 든든한 크리에이티브 파트너가 되어드리겠습니다.
+                </p>
+              </div>
+
+              <div class="storyboard-3">
+                <div class="paper-panel sb-panel">
+                  <span class="sb-num">01 / Briefing</span>
+                  <strong class="sb-title">사전 미팅 &amp; 과업 분석</strong>
+                  <span class="sb-desc">목표·예산·일정 맞춤 진단</span>
+                </div>
+                <div class="paper-panel sb-panel">
+                  <span class="sb-num">02 / Proposal</span>
+                  <strong class="sb-title">기획안 &amp; 연출 시안</strong>
+                  <span class="sb-desc">컨셉·스토리보드·산출내역</span>
+                </div>
+                <div class="paper-panel sb-panel">
+                  <span class="sb-num">03 / Delivery</span>
+                  <strong class="sb-title">현장 총괄 &amp; 결과 보고</strong>
+                  <span class="sb-desc">안전 운영 및 최종 리포트</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="paper-panel brief-panel">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div class="scene-label"><span class="scene-num">C</span>Contact Details</div>
+                  <span class="live-pill" style="padding:3px 10px; font-size:11px;"><span class="live-dot"></span>2026 접수 중</span>
+                </div>
+                <h3 style="font-family:var(--font-serif); font-size:28px; font-weight:400; color:var(--ink); margin-top:14px;">주식회사 아미콘텐츠</h3>
+                <p class="product-line" style="font-size:15px; margin-top:2px;">Armicontents · Art &amp; Media Contents</p>
+
+                <div class="spec-list" style="margin-top:18px;">
+                  <div class="spec-row"><span class="spec-key">대표이사</span><span class="spec-val">문준영 (CEO / Director)</span></div>
+                  <div class="spec-row"><span class="spec-key">이메일</span><span class="spec-val accent">mjy8176@naver.com</span></div>
+                  <div class="spec-row"><span class="spec-key">소재지</span><span class="spec-val">경기도 용인시 기흥구 강남서로 9</span></div>
+                  <div class="spec-row"><span class="spec-key">설립일</span><span class="spec-val">2023. 07. 07</span></div>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <button class="btn-ink" style="width:100%;" onclick="copyEmail()">
+                  <span>이메일 주소 복사 (mjy8176@naver.com)</span>
+                  <span class="arrow">→</span>
+                </button>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <button class="btn-ghost" onclick="window.print()">PDF / 인쇄 출력</button>
+                  <button class="btn-ghost" onclick="goToSlide(0)">처음으로 돌아가기</button>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); padding-top:8px; border-top:1px solid var(--rule);">
+                  <span>Thank you</span>
+                  <span>© 2026 Armicontents</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="foot-brand">Armicontents Co., Ltd. · Yongin, Korea</span>
+          <button class="foot-back" onclick="goToSlide(0)">Back to frame one</button>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <!-- Slim Bottom HUD -->
+  <div id="hud" role="toolbar" aria-label="슬라이드 컨트롤">
+    <button class="hud-btn" onclick="prevSlide()" title="이전 슬라이드 (←)">← Prev</button>
+    <div class="hud-counter"><span id="hud-cur">01</span> / <span id="hud-tot" style="color:var(--muted);">12</span></div>
+    <button class="hud-btn" onclick="nextSlide()" title="다음 슬라이드 (→)">Next →</button>
+    <div class="hud-sep"></div>
+    <button class="hud-btn" onclick="toggleOverview()" title="전체 슬라이드 보기 (G)">Grid [G]</button>
+    <button class="hud-btn" onclick="toggleFullscreen()" title="전체화면 (F)">Full [F]</button>
+    <button class="hud-btn primary" onclick="window.print()" title="16:9 PDF 저장">PDF</button>
+  </div>
+
+  <!-- Overview Grid Modal -->
+  <div id="overview-modal" aria-hidden="true">
+    <div class="ov-header">
+      <div>
+        <div class="scene-label"><span class="scene-num">12</span>Slide Overview</div>
+        <h3 style="font-family:var(--font-serif); font-size:26px; font-weight:400; margin-top:6px;">Armicontents 2026 회사소개서</h3>
+      </div>
+      <button class="btn-ghost" onclick="toggleOverview()">닫기 [ESC]</button>
+    </div>
+    <div class="ov-grid" id="ov-grid"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast">이메일 주소(mjy8176@naver.com)가 복사되었습니다</div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const viewport = document.getElementById("deck-viewport");
+    const progressFill = document.getElementById("progress-fill");
+    const hudCur = document.getElementById("hud-cur");
+    const hudTot = document.getElementById("hud-tot");
+    const hud = document.getElementById("hud");
+    const overviewModal = document.getElementById("overview-modal");
+    const ovGrid = document.getElementById("ov-grid");
+    const toast = document.getElementById("toast");
+
+    let currentIndex = 0;
+    let hudTimer = null;
+
+    hudTot.textContent = String(slides.length).padStart(2, "0");
+
+    /* 16:9 Responsive Viewport Scaling */
+    function fitViewport() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scale = Math.min(vw / 1280, vh / 720);
+      viewport.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener("resize", fitViewport);
+    fitViewport();
+
+    /* Slide Navigation */
+    function updateSlides() {
+      slides.forEach((s, idx) => {
+        s.classList.remove("active", "prev");
+        if (idx === currentIndex) s.classList.add("active");
+        else if (idx < currentIndex) s.classList.add("prev");
+      });
+      const pct = ((currentIndex + 1) / slides.length) * 100;
+      progressFill.style.width = `${pct}%`;
+      hudCur.textContent = String(currentIndex + 1).padStart(2, "0");
+      renderOverview();
+      if (window.location.hash !== `#${currentIndex + 1}`) {
+        history.replaceState(null, "", `#${currentIndex + 1}`);
+      }
+    }
+
+    function goToSlide(idx) {
+      const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+      if (clamped !== currentIndex) {
+        currentIndex = clamped;
+        updateSlides();
+      }
+      if (overviewModal.classList.contains("open")) {
+        toggleOverview(false);
+      }
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+
+    /* Overview Grid */
+    function renderOverview() {
+      ovGrid.innerHTML = slides.map((s, idx) => `
+        <div class="ov-card ${idx === currentIndex ? "current" : ""}" onclick="goToSlide(${idx})">
+          <div>
+            <span class="scene-num">${String(idx + 1).padStart(2, "0")}</span>
+            <div class="ov-title">${s.dataset.title || ""}</div>
+          </div>
+          <div class="ov-cat">${s.dataset.section || ""}</div>
+        </div>
+      `).join("");
+    }
+
+    function toggleOverview(force) {
+      const nextState = typeof force === "boolean" ? force : !overviewModal.classList.contains("open");
+      overviewModal.classList.toggle("open", nextState);
+      overviewModal.setAttribute("aria-hidden", String(!nextState));
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    function copyEmail() {
+      navigator.clipboard?.writeText("mjy8176@naver.com").catch(() => {});
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    /* Slide 01 Light Table Onion-Skin & Spacing Chart Interaction */
+    const easingCurves = {
+      easeOut:    { pts: [0.00, 0.31, 0.56, 0.75, 0.88, 0.96, 1.00], note: "Ease out — 빠르고 명확하게 안착하는 연출 리듬" },
+      linear:     { pts: [0.00, 0.167, 0.333, 0.50, 0.667, 0.833, 1.00], note: "Linear — 균일한 간격으로 진행되는 4단계 공정" },
+      spring:     { pts: [0.00, 0.24, 0.58, 0.88, 1.03, 0.97, 1.00], note: "Spring — 현장의 생동감과 탄력적인 에너지" },
+      anticipate: { pts: [0.04, 0.00, 0.18, 0.46, 0.76, 0.93, 1.00], note: "Anticipate — 철저한 사전 기획 후 임팩트 있는 도약" }
+    };
+
+    function renderLightTable(curveKey) {
+      const stage = document.getElementById("onion-stage");
+      const track = document.getElementById("spacing-track");
+      if (!stage || !track) return;
+
+      const { pts, note } = easingCurves[curveKey] || easingCurves.easeOut;
+      const frames = Array.from(stage.querySelectorAll(".onion-frame"));
+      const maxLeft = 425;
+
+      frames.forEach((el, idx) => {
+        const t = Math.max(0, Math.min(1, pts[idx]));
+        el.style.left = `${Math.round(t * maxLeft)}px`;
+        if (idx < 6) {
+          el.style.opacity = String((0.18 + idx * 0.11).toFixed(2));
+        }
+      });
+
+      track.innerHTML = `<div class="spacing-line"></div>` + pts.map((p, idx) => {
+        const clamped = Math.max(0, Math.min(1, p));
+        const leftPct = 2 + clamped * 96;
+        const isKey = idx === 0 || idx === pts.length - 1;
+        return `<span class="spacing-tick ${isKey ? "key" : ""}" style="left:${leftPct.toFixed(1)}%"></span>`;
+      }).join("");
+
+      const cap = document.getElementById("easing-caption");
+      if (cap) cap.textContent = note;
+    }
+
+    function setEasing(curveKey, btn) {
+      document.querySelectorAll(".easing-chips .chip").forEach(c => c.classList.remove("selected"));
+      if (btn) btn.classList.add("selected");
+      renderLightTable(curveKey);
+    }
+
+    /* Slide 08 Timeline Clip Selection */
+    function selectWorkClip(key, btn) {
+      document.querySelectorAll(".tl-clip").forEach(c => c.classList.remove("selected"));
+      if (btn) btn.classList.add("selected");
+      document.querySelectorAll("[data-work]").forEach(row => {
+        row.classList.toggle("hl-row", row.dataset.work === key);
+      });
+    }
+
+    /* Slide 10 Dark Viewer Reel Selection */
+    const reels = [
+      {
+        cat: "SOC & Infrastructure",
+        counter: "01 / 04",
+        title: "토목 · 항만 · 철도 기술 홍보영상",
+        desc: "대구도시철도 3호선, 제주신항·강정 3함대, 부산항 토도 제거 공법 등 고난도 토목·인프라 프로젝트를 정밀 3D CG와 항공 드론 촬영으로 시각화합니다.",
+        tag: "Civil Engineering Visualization · 3D CG"
+      },
+      {
+        cat: "Energy & Enterprise",
+        counter: "02 / 04",
+        title: "에너지 · 플랜트 · 대기업 브랜드 필름",
+        desc: "SK SUPEX 어워즈, 포스코 건설, KT BEMS, 인도네시아 지열·양양 풍력 및 영흥 수소전소발전 등 산업·에너지 분야 대표 브랜드 필름을 제작합니다.",
+        tag: "Industrial Film · Awards · B2B Showcase"
+      },
+      {
+        cat: "Public & Institution",
+        counter: "03 / 04",
+        title: "지자체 · 공공기관 캠페인 & 다큐",
+        desc: "거제시 홍보영상, 국민권익위원회 청렴연수원, 사기방지 국제컨퍼런스, 국가 추모행사 스팟·다큐멘터리 등 공신력 있는 공공 영상 콘텐츠를 수행합니다.",
+        tag: "Public PR · Documentary · Spot Film"
+      },
+      {
+        cat: "Original & Media Art",
+        counter: "04 / 04",
+        title: "오리지널 콘텐츠 · 웹예능 · 미디어아트",
+        desc: "태권도 웹예능 ‘태권히어로 슈퍼잭’, The Art Plaza, 대형 무대 LED 미디어아트와 3D 타이틀·멀티캠 중계까지 인하우스 포스트 프로덕션으로 완성합니다.",
+        tag: "End-to-End In-House Post Production"
+      }
+    ];
+
+    function selectReel(idx) {
+      const r = reels[idx] || reels[0];
+      document.getElementById("viewer-cat").textContent = r.cat;
+      document.getElementById("viewer-counter").textContent = r.counter;
+      document.getElementById("viewer-title").textContent = r.title;
+      document.getElementById("viewer-desc").textContent = r.desc;
+      document.getElementById("viewer-tag").textContent = r.tag;
+      document.querySelectorAll(".film-thumb").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.querySelectorAll(".media-card").forEach((el, i) => el.classList.toggle("active", i === idx));
+    }
+
+    /* Keyboard Shortcuts */
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overviewModal.classList.contains("open")) {
+        toggleOverview(false);
+        return;
+      }
+      if (e.key === "g" || e.key === "G") {
+        toggleOverview();
+        return;
+      }
+      if (e.key === "f" || e.key === "F") {
+        toggleFullscreen();
+        return;
+      }
+      if (overviewModal.classList.contains("open")) return;
+
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === "Home") {
+        goToSlide(0);
+      } else if (e.key === "End") {
+        goToSlide(slides.length - 1);
+      }
+    });
+
+    /* Subtle HUD auto-dim */
+    function pokeHud() {
+      hud.classList.remove("dimmed");
+      clearTimeout(hudTimer);
+      hudTimer = setTimeout(() => hud.classList.add("dimmed"), 3200);
+    }
+    window.addEventListener("mousemove", pokeHud);
+    window.addEventListener("keydown", pokeHud);
+    pokeHud();
+
+    /* Initial render */
+    renderLightTable("easeOut");
+    const initHash = parseInt(window.location.hash.replace("#", ""), 10);
+    if (!isNaN(initHash) && initHash >= 1 && initHash <= slides.length) {
+      currentIndex = initHash - 1;
+    }
+    updateSlides();
+  </script>
+</body>
+</html>
